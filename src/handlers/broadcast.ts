@@ -13,8 +13,8 @@ import {
   // renderEmailNewsletter_2026_07_09,
   // renderEmailNewsletter_2026_09_21,
   // renderEmailEvent_10_2026_03_27,
-  renderEmailEvent_13_2026_09_23,
-  renderEmailNewsletter_2026_10_01,
+  // renderEmailEvent_13_2026_09_23,
+  renderEmailNewsletter_2026_11_12,
 } from "../../emails";
 import { chunkArray } from "../utils";
 import auth from "../middlewares/auth";
@@ -70,9 +70,13 @@ const TEMPLATE_MAPPER_NEWSLETTER: Record<
   //   template: renderEmailNewsletter_2026_09_21,
   //   subject: "✨ NN1 Dev Club #13 - Ana Rodrigues & Diana Silva",
   // },
-  "2026-10-01": {
-    template: renderEmailNewsletter_2026_10_01,
-    subject: "✨ NN1 Dev Club #14 - One evening, three talks",
+  // "2026-10-01": {
+  //   template: renderEmailNewsletter_2026_10_01,
+  //   subject: "✨ NN1 Dev Club #14 - One evening, three talks",
+  // },
+  "2026-11-12": {
+    template: renderEmailNewsletter_2026_11_12,
+    subject: "✨ NN1 Dev Club #14 - Two weeks to go!",
   },
 };
 
@@ -102,10 +106,10 @@ const TEMPLATE_MAPPER_EVENT: Record<
   //   template: renderEmailEvent_12_2026_05_27,
   //   subject: "✨ NN1 Dev Club #12 - See you tomorrow!",
   // },
-  "13-2026-09-23": {
-    template: renderEmailEvent_13_2026_09_23,
-    subject: "✨ NN1 Dev Club #13 - See you tomorrow!",
-  },
+  // "13-2026-09-23": {
+  //   template: renderEmailEvent_13_2026_09_23,
+  //   subject: "✨ NN1 Dev Club #13 - See you tomorrow!",
+  // },
 };
 
 async function createEmailPayload({
@@ -160,10 +164,7 @@ app.post("/newsletter", async (c) => {
     );
   }
 
-  const {
-    template: bodyTemplate,
-    excludeMembersEventId: bodyExcludeMembersEventId,
-  } = body.data;
+  const { template: bodyTemplate, excludeMembersEventId: bodyExcludeMembersEventId } = body.data;
 
   if (!Object.keys(TEMPLATE_MAPPER_NEWSLETTER).includes(bodyTemplate)) {
     return c.json(
@@ -176,9 +177,7 @@ app.post("/newsletter", async (c) => {
   }
 
   const template =
-    TEMPLATE_MAPPER_NEWSLETTER[
-      bodyTemplate as keyof typeof TEMPLATE_MAPPER_NEWSLETTER
-    ];
+    TEMPLATE_MAPPER_NEWSLETTER[bodyTemplate as keyof typeof TEMPLATE_MAPPER_NEWSLETTER];
 
   const { results: subscribers } = await db
     .prepare(`select * from subscribers where confirmed = 1`)
@@ -193,9 +192,7 @@ app.post("/newsletter", async (c) => {
       ).results
     : [];
 
-  const entries = subscribers.filter(
-    (s) => !excludedMembers.some((t) => t.email === s.email),
-  );
+  const entries = subscribers.filter((s) => !excludedMembers.some((t) => t.email === s.email));
 
   const payloads = await Promise.all(
     entries.map((entry) =>
@@ -269,8 +266,7 @@ app.post("/event", async (c) => {
     );
   }
 
-  const template =
-    TEMPLATE_MAPPER_EVENT[bodyTemplate as keyof typeof TEMPLATE_MAPPER_EVENT];
+  const template = TEMPLATE_MAPPER_EVENT[bodyTemplate as keyof typeof TEMPLATE_MAPPER_EVENT];
 
   const entries = (
     await db
