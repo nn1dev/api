@@ -14,8 +14,9 @@ import {
   // renderEmailNewsletter_2026_09_21,
   // renderEmailEvent_10_2026_03_27,
   // renderEmailEvent_13_2026_09_23,
-  renderEmailNewsletter_2026_11_24,
-  renderEmailEvent_14_2026_11_25,
+  // renderEmailNewsletter_2026_11_24,
+  // renderEmailEvent_14_2026_11_25,
+  renderEmailNewsletter_2026_12_02,
 } from "../../emails";
 import { chunkArray } from "../utils";
 import auth from "../middlewares/auth";
@@ -75,9 +76,13 @@ const TEMPLATE_MAPPER_NEWSLETTER: Record<
   //   template: renderEmailNewsletter_2026_10_01,
   //   subject: "✨ NN1 Dev Club #14 - One evening, three talks",
   // },
-  "2026-11-24": {
-    template: renderEmailNewsletter_2026_11_24,
-    subject: "✨ NN1 Dev Club #14 is in two days!",
+  // "2026-11-24": {
+  //   template: renderEmailNewsletter_2026_11_24,
+  //   subject: "✨ NN1 Dev Club #14 is in two days!",
+  // },
+  "2026-12-02": {
+    template: renderEmailNewsletter_2026_12_02,
+    subject: "✨ NN1 Dev Club #15 - Jake Archibald & Ainsley Clark",
   },
 };
 
@@ -111,10 +116,10 @@ const TEMPLATE_MAPPER_EVENT: Record<
   //   template: renderEmailEvent_13_2026_09_23,
   //   subject: "✨ NN1 Dev Club #13 - See you tomorrow!",
   // },
-  "14-2026-11-25": {
-    template: renderEmailEvent_14_2026_11_25,
-    subject: "✨ NN1 Dev Club #14 - See you tomorrow!",
-  },
+  // "14-2026-11-25": {
+  //   template: renderEmailEvent_14_2026_11_25,
+  //   subject: "✨ NN1 Dev Club #14 - See you tomorrow!",
+  // },
 };
 
 async function createEmailPayload({
